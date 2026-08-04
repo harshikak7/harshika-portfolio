@@ -53,16 +53,7 @@ const Projects = () => {
           ))}
         </motion.div>
       </motion.div>
-{/* 
-      <div className="text-center">
-        <h2 className="text-6xl md:text-7xl italic font-bold">
-          Design in action
-        </h2>
 
-        <p className="mt-3 text-lg md:text-xl">
-          (and love doing!)
-        </p>
-      </div> */}
     </section>
   );
 };

@@ -29,28 +29,27 @@ const projectData = [
 
     title: "GoPratle",
 
-    subtitle: "Event Discovery Platform",
+    subtitle: "UI/UX Design for an Event Discovery Startup",
 
     year: "2025",
 
-    category: "Frontend Development",
+    category: "UI/UX Design",
 
     accent: "#3B82F6",
 
     description:
-      "A modern event booking platform that helps users discover, explore and book events through a clean and intuitive user experience.",
+      "Designed the end-to-end user experience for GoPratle, an event discovery startup focused on connecting users with local events and experiences. ",
 
     stack: [
-      "React",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "MongoDB",
+      "User Research",
+      "Wireframing",
+      "User Flows",
+      "UI Design",
+      "Responsive Design",
+      "Figma",
     ],
 
-    github: "#",
-
-    live: "#",
+    live: "https://gopratle.com/",
 
     gallery: [
       { id: 1, image: gp1, type: "hero" },
@@ -79,16 +78,11 @@ const projectData = [
     description:
       "A premium editorial-inspired landing page featuring smooth GSAP animations, immersive scrolling and modern interaction design.",
 
-    stack: [
-      "React",
-      "GSAP",
-      "Tailwind CSS",
-      "Vite",
-    ],
+    stack: ["React", "GSAP", "Tailwind CSS", "Vite"],
 
-    github: "#",
+    github: "https://github.com/harshikak7/viny.co",
 
-    live: "#",
+    live: "https://viny-co.vercel.app/",
 
     gallery: [
       { id: 1, image: vinyl1, type: "hero" },
@@ -116,17 +110,11 @@ const projectData = [
     description:
       "A complete pathology booking platform where users can browse tests, schedule appointments and manage bookings through a responsive interface.",
 
-    stack: [
-      "React",
-      "Tailwind CSS",
-      "JavaScript",
-      "Node.js",
-      "MongoDB",
-    ],
+    stack: ["React", "Tailwind CSS", "JavaScript", "Node.js", "MongoDB"],
 
-    github: "#",
+    github: "https://github.com/harshikak7/patholab",
 
-    live: "#",
+    live: "https://patholab-system.vercel.app/",
 
     gallery: [
       { id: 1, image: patho1, type: "desktop" },

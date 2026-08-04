@@ -16,25 +16,28 @@ const images = [
     id: 1,
     src: heroimg1,
     className:
-      "top-[16%] left-[10%] w-[170px] lg:w-[190px] xl:w-[210px] rotate-[-18deg]",
+      "top-[13%] left-[6%] w-[120px] rotate-[-18deg] sm:w-[145px] lg:top-[16%] lg:left-[10%] lg:w-[200px]",
   },
+
   {
     id: 2,
-    src: heroimg3,
-    className:
-      "bottom-[8%] left-[16%] w-[150px] lg:w-[170px] xl:w-[180px] rotate-[12deg]",
-  },
-  {
-    id: 3,
     src: heroimg2,
     className:
-      "top-[16%] right-[10%] w-[180px] lg:w-[200px] xl:w-[220px] rotate-[18deg]",
+      "top-[13%] right-[6%] w-[120px] rotate-[16deg] sm:w-[145px] lg:top-[16%] lg:right-[10%] lg:w-[210px]",
   },
+
+  {
+    id: 3,
+    src: heroimg3,
+    className:
+      "bottom-[10%] left-[10%] w-[105px] rotate-[10deg] sm:w-[130px] lg:bottom-[10%] lg:left-[14%] lg:w-[175px]",
+  },
+
   {
     id: 4,
     src: heroimg4,
     className:
-      "bottom-[8%] right-[16%] w-[150px] lg:w-[170px] xl:w-[180px] rotate-[-16deg]",
+      "bottom-[10%] right-[10%] w-[105px] rotate-[-12deg] sm:w-[130px] lg:bottom-[10%] lg:right-[14%] lg:w-[175px]",
   },
 ];
 

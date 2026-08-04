@@ -1,12 +1,30 @@
-import React from "react";
+import React, { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import ProjectGallery from "./ProjectGallery";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const ProjectCard = ({ project }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start center"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+
+  const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
+
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
   return (
-    <section className="min-h-screen bg-[var(--bg)] py-20">
-      <div className="mx-auto w-full max-w-[1350px] px-8 lg:px-12">
-        <article className="overflow-hidden rounded-[36px] bg-white px-8 pt-14 pb-0 shadow-[0_25px_70px_rgba(0,0,0,.08)] sm:px-12 lg:px-16">
+    <section ref={ref} className="sticky top-8 bg-[var(--bg)]">
+      <motion.div
+        style={{
+          scale,
+          y,
+          opacity,
+        }}
+        className="mx-auto w-full max-w-[1350px] px-8 lg:px-12"
+      >
+        <article className="overflow-hidden rounded-[36px] bg-white px-8 pt-14 pb-0  sm:px-12 lg:px-16">
           <div className="mx-auto flex w-full max-w-[1100px] flex-col justify-between gap-10 lg:flex-row lg:items-start lg:gap-2">
             <div className="max-w-2xl">
               <h2 className="text-5xl font-semibold italic leading-[1.05] lg:text-6xl">
@@ -43,26 +61,28 @@ const ProjectCard = ({ project }) => {
                 />
               </a>
 
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 whitespace-nowrap text-base font-medium hover:text-black"
-              >
-                Github
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 whitespace-nowrap text-base font-medium hover:text-black"
+                >
+                  Github
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </a>
+              )}
             </div>
           </div>
 
-          <div className="pt-6 -mx-8 sm:-mx-12 lg:-mx-16">
+          <div className="pt-4 -mx-8 sm:-mx-12 lg:-mx-16">
             <ProjectGallery gallery={project.gallery} />
           </div>
         </article>
-      </div>
+      </motion.div>
     </section>
   );
 };
