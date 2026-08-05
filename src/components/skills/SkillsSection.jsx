@@ -1,21 +1,36 @@
-import React from "react";
-import Playground from "../skills/Playground";
+import CorkBoard from "./CorkBoard";
 import skillsData from "../../data/skillsData";
 
 export default function SkillsSection() {
   return (
-    <section className="relative w-full min-h-screen bg-[#F7F5F0] text-gray-900 flex flex-col items-center justify-start pt-2 px-6 overflow-hidden">
-      <div className="text-center z-20 mb-0 select-none">
-        <h2 className="font-serif italic text-5xl md:text-6xl font-normal tracking-tight text-black">
-          What I bring
+    <section
+      className="relative min-h-screen overflow-hidden px-6 pt-8"
+      style={{
+        backgroundColor: "#F7F5F0",
+        backgroundImage: `
+      radial-gradient(rgba(0,0,0,.018) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px)
+    `,
+        backgroundSize: "5px 5px, 7px 7px",
+        backgroundPosition: "0 0, 2px 2px",
+      }}
+    >
+      {/* Heading */}
+ {/* Heading */}
+      <div className="mb-20 text-center">
+        <h2 className="text-6xl md:text-7xl font-bold italic">
+          What I bring?
         </h2>
 
-        <p className="mt-2 text-sm md:text-base font-sans tracking-wide text-gray-700">
-          to a team
+        <p className="mt-3 text-lg md:text-xl text-black/60">
+          (to a team!)
         </p>
       </div>
 
-      <Playground skills={skillsData} />
+      {/* Cork Board */}
+      <div className="relative z-10">
+        <CorkBoard skills={skillsData} />
+      </div>
     </section>
   );
 }
