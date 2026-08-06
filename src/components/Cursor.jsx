@@ -50,49 +50,95 @@ const Cursor = () => {
 
         transition-opacity
         duration-200
-        ease-out
 
-        ${visible && isDrag ? "opacity-100" : "opacity-0"}
+        ${visible ? "opacity-100" : "opacity-0"}
       `}
     >
-     <div
-  className="
-    flex
-    items-center
-    justify-center
-    gap-2
+      {/* ================= 5 PETAL FLOWER ================= */}
 
-    w-[100px]
-    h-[48px]
+      {!isDrag && (
+        <div className="relative w-6 h-6">
+          {[0, 72, 144, 216, 288].map((rotation) => (
+            <span
+              key={rotation}
+              className="
+                absolute
+                left-1/2
+                top-1/2
 
-    rounded-full
+                w-[9px]
+                h-[13px]
 
-    bg-[#9BD5FF]
+                rounded-full
 
-    text-black
+                bg-[#F49AB5]
 
-    shadow-[0_6px_18px_rgba(0,0,0,0.08)]
+                origin-[50%_100%]
+              "
+              style={{
+                transform: `
+                  translate(-50%, -100%)
+                  rotate(${rotation}deg)
+                `,
+              }}
+            />
+          ))}
 
-    transition-transform
-    duration-200
-  "
->
-  <span
-    className="
-      text-[15px]
-      font-medium
-      tracking-tight
-    "
-  >
-    Drag
-  </span>
+          {/* Center */}
 
-  <Hand
-    size={17}
-    strokeWidth={2}
-    className="rotate-[-10deg]"
-  />
-</div>
+          <span
+            className="
+              absolute
+              left-1/2
+              top-1/2
+
+              -translate-x-1/2
+              -translate-y-1/2
+
+              w-[7px]
+              h-[7px]
+
+              rounded-full
+
+              bg-[#F7C94B]
+            "
+          />
+        </div>
+      )}
+
+      {/* ================= DRAG CURSOR ================= */}
+
+      {isDrag && (
+        <div
+          className="
+            flex
+            items-center
+            justify-center
+            gap-2
+
+            w-[100px]
+            h-[48px]
+
+            rounded-full
+
+            bg-[#9BD5FF]
+
+            text-black
+
+            shadow-[0_6px_18px_rgba(0,0,0,0.08)]
+          "
+        >
+          <span className="text-[15px] font-medium">
+            Drag
+          </span>
+
+          <Hand
+            size={17}
+            strokeWidth={2}
+            className="rotate-[-10deg]"
+          />
+        </div>
+      )}
     </div>
   );
 };

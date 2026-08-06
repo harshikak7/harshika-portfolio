@@ -87,3 +87,15 @@ a {
     cursor: none !important;
   }
 }
+@media (min-width: 768px) {
+  body {
+    cursor: none;
+  }
+}
+@media (min-width: 768px) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}

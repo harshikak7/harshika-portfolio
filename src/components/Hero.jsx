@@ -116,7 +116,7 @@ const Hero = () => {
     h-10
     w-36
     rounded-full
-    transition-all
+    transition-all hover:bg-blue-700
     duration-300
   "
 >
