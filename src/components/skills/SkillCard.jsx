@@ -24,9 +24,10 @@ export default function SkillCard({ skill, autoFlip = false }) {
 
   return (
     <motion.div
-      drag
+      drag 
       dragMomentum={true}
       dragElastic={0.12}
+      data-cursor="drag"
       dragTransition={{
         bounceStiffness: 300,
         bounceDamping: 25,

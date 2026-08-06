@@ -121,7 +121,7 @@ const Projects = () => {
             px-10
           "
 
-          drag="x"
+          drag="x" data-cursor="drag"
           dragConstraints={{
             left: -Infinity,
             right: Infinity,

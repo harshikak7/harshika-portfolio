@@ -169,7 +169,7 @@ const ProjectGallery = ({ gallery }) => {
         <motion.div
           ref={trackRef}
           style={{ x }}
-          drag="x"
+          drag="x" data-cursor="drag"
           dragConstraints={{
             left: -loopWidth,
             right: 0,
