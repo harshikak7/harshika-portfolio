@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import ProjectSelection from './components/projects/ProjectSelection'
 import SkillsSection from "./components/skills/SkillsSection";
+import Footer from './components/Footer'
 const App = () => {
   return (
     <>
@@ -12,6 +13,7 @@ const App = () => {
       <Projects/>
       <ProjectSelection/>
       <SkillsSection/>
+      <Footer/>
     </>
   )
 }

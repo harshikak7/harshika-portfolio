@@ -1,5 +1,7 @@
-import "./skills.css";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import "./skills.css";
+
 export default function SkillCard({ skill, autoFlip = false }) {
   const [flipped, setFlipped] = useState(false);
 
@@ -19,29 +21,48 @@ export default function SkillCard({ skill, autoFlip = false }) {
       clearTimeout(unflip);
     };
   }, [autoFlip]);
+
   return (
-    <div
-      className="
-relative
-w-[165px]
-h-[130px]
-
-md:w-[185px]
-md:h-[145px]
-
-cursor-pointer
-select-none
-transition-transform
-duration-300
-hover:-translate-y-2
-hover:scale-105
-"
-      style={{
-        transform: `rotate(${skill.rotate}deg)`,
+    <motion.div
+      drag
+      dragMomentum={true}
+      dragElastic={0.12}
+      dragTransition={{
+        bounceStiffness: 300,
+        bounceDamping: 25,
       }}
-      onClick={() => setFlipped(!flipped)}
+      whileDrag={{
+        scale: 1.04,
+        cursor: "grabbing",
+        zIndex: 50,
+      }}
+      whileHover={{
+        y: -6,
+        scale: 1.03,
+      }}
+      onTap={() => setFlipped((prev) => !prev)}
+      className="
+        relative
+        w-[165px]
+        h-[130px]
+
+        md:w-[185px]
+        md:h-[145px]
+
+        cursor-grab
+        active:cursor-grabbing
+
+        select-none
+
+        touch-none
+
+        z-10
+      "
+      style={{
+        rotate: skill.rotate,
+      }}
     >
-      {/* Pin / Tape */}
+      {/* ================= PIN / TAPE ================= */}
 
       {skill.accessory === "pin" ? (
         <div
@@ -50,11 +71,17 @@ hover:scale-105
             -top-2
             left-1/2
             -translate-x-1/2
+
             w-4
             h-4
+
             rounded-full
+
             shadow-md
+
             z-20
+
+            pointer-events-none
           "
           style={{
             background: skill.color,
@@ -67,11 +94,17 @@ hover:scale-105
             -top-2
             left-1/2
             -translate-x-1/2
+
             w-14
             h-5
+
             opacity-80
+
             rotate-[-4deg]
+
             z-20
+
+            pointer-events-none
           "
           style={{
             background: skill.color,
@@ -79,10 +112,15 @@ hover:scale-105
         />
       )}
 
-      {/* Flip Container */}
+      {/* ================= FLIP CONTAINER ================= */}
 
-      <div className={`card-inner ${flipped ? "flipped" : ""}`}>
-        {/* FRONT */}
+      <div
+        className={`
+          card-inner
+          ${flipped ? "flipped" : ""}
+        `}
+      >
+        {/* ================= FRONT ================= */}
 
         <div
           className="
@@ -95,22 +133,22 @@ hover:scale-105
             shadow-[0_6px_16px_rgba(0,0,0,.12)]
 
             flex
-
             flex-col
-
             justify-center
-
             items-center
-
             text-center
 
             p-5
+
+            pointer-events-none
           "
         >
           <h3
             className="
               font-[var(--font-heading)]
+
               text-[22px]
+
               leading-tight
             "
           >
@@ -134,12 +172,11 @@ hover:scale-105
           </span>
         </div>
 
-        {/* BACK */}
+        {/* ================= BACK ================= */}
 
         <div
           className="
             card-face
-
             card-back
 
             bg-[#FFFDF6]
@@ -149,21 +186,24 @@ hover:scale-105
             shadow-[0_6px_16px_rgba(0,0,0,.12)]
 
             flex
-
             items-center
-
             justify-center
 
             p-5
 
             text-center
+
+            pointer-events-none
           "
         >
           <p
             className="
               font-[var(--font-heading)]
+
               italic
+
               text-lg
+
               leading-snug
             "
           >
@@ -171,6 +211,6 @@ hover:scale-105
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

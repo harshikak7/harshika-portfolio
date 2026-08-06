@@ -4,7 +4,7 @@ import gp2 from "../assets/images/projects/gopratle/gopratle2.png";
 import gp3 from "../assets/images/projects/gopratle/gopratle3.png";
 import gp4 from "../assets/images/projects/gopratle/gopratle4.png";
 import gp5 from "../assets/images/projects/gopratle/gopratle5.png";
-import gp6 from "../assets/images/projects/gopratle/gopratle6.png";
+// import gp6 from "../assets/images/projects/gopratle/gopratle6.png";
 import gp7 from "../assets/images/projects/gopratle/gopratle7.png";
 
 // ---------- Vinyl ----------
@@ -57,7 +57,7 @@ const projectData = [
       { id: 3, image: gp3, type: "desktop" },
       { id: 4, image: gp4, type: "mobile" },
       { id: 5, image: gp5, type: "mobile" },
-      { id: 6, image: gp6, type: "desktopTall" },
+      // { id: 6, image: gp6, type: "desktopTall" },
       { id: 7, image: gp7, type: "desktop" },
     ],
   },

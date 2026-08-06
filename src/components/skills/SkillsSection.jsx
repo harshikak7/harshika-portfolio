@@ -15,7 +15,6 @@ export default function SkillsSection() {
         backgroundPosition: "0 0, 2px 2px",
       }}
     >
-      {/* Heading */}
  {/* Heading */}
       <div className="mb-20 text-center">
         <h2 className="text-6xl md:text-7xl font-bold italic">

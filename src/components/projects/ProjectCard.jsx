@@ -30,8 +30,8 @@ const ProjectCard = ({ project }) => {
               <h2 className="text-5xl font-semibold italic leading-[1.05] lg:text-6xl">
                 {project.title}
               </h2>
-
-              <p className="mt-3 text-xl text-black/55">{project.subtitle}</p>
+{/* 
+              <p className="mt-3 text-xl text-black/55">{project.subtitle}</p> */}
 
               <p className="mt-2 text-base   leading-8 text-black/65">
                 {project.description}

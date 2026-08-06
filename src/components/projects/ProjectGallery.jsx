@@ -1,57 +1,237 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, animate } from "framer-motion";
 
 const ProjectGallery = ({ gallery }) => {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
 
-  const [dragWidth, setDragWidth] = useState(0);
+  const x = useMotionValue(0);
 
-  useEffect(() => {
-    const updateWidth = () => {
-      if (!containerRef.current || !trackRef.current) return;
+  const [loopWidth, setLoopWidth] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
-      setDragWidth(
-        trackRef.current.scrollWidth - containerRef.current.offsetWidth
-      );
-    };
-
-    updateWidth();
-
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
-  }, [gallery]);
+  const animationRef = useRef(null);
 
   const sizes = {
-    hero: "h-[430px] lg:h-[360px]",
-    desktop: "h-[280px] lg:h-[340px]",
-    desktopWide: "h-[340px] lg:h-[420px]",
-    desktopTall: "h-[400px] lg:h-[400px]",
+    hero: "h-[430px] lg:h-[390px]",
+    desktop: "h-[300px] lg:h-[360px]",
+    desktopWide: "h-[350px] lg:h-[430px]",
+    desktopTall: "h-[400px] lg:h-[420px]",
     mobile: "h-[400px] lg:h-[380px]",
-    small: "h-[200px] lg:h-[260px]",
+    small: "h-[220px] lg:h-[270px]",
   };
+
+
+  useEffect(() => {
+    const calculateWidth = () => {
+      if (!trackRef.current) return;
+
+      // Since gallery is duplicated,
+      // divide total width by 2.
+      const totalWidth = trackRef.current.scrollWidth;
+
+      setLoopWidth(totalWidth / 2);
+    };
+
+    const images = trackRef.current?.querySelectorAll("img");
+
+    if (!images) return;
+
+    let loadedImages = 0;
+
+    const handleLoad = () => {
+      loadedImages++;
+
+      if (loadedImages >= images.length) {
+        calculateWidth();
+      }
+    };
+
+    images.forEach((image) => {
+      if (image.complete) {
+        loadedImages++;
+      } else {
+        image.addEventListener("load", handleLoad);
+      }
+    });
+
+    calculateWidth();
+
+    window.addEventListener("resize", calculateWidth);
+
+    return () => {
+      window.removeEventListener("resize", calculateWidth);
+
+      images.forEach((image) => {
+        image.removeEventListener("load", handleLoad);
+      });
+    };
+  }, [gallery]);
+
+  /*
+  ========================================
+  AUTO SCROLL
+  ========================================
+  */
+
+  useEffect(() => {
+    if (!loopWidth || isDragging) return;
+
+    animationRef.current?.stop();
+
+    const currentX = x.get();
+
+    // If we have gone beyond one loop,
+    // instantly move back by one set.
+    if (currentX <= -loopWidth) {
+      x.set(currentX + loopWidth);
+    }
+
+    animationRef.current = animate(
+      x,
+      -loopWidth,
+      {
+        duration: 35,
+        ease: "linear",
+        onComplete: () => {
+          x.set(0);
+        },
+      }
+    );
+
+    return () => {
+      animationRef.current?.stop();
+    };
+  }, [loopWidth, isDragging, x]);
+
+  /*
+  ========================================
+  DRAG START
+  ========================================
+  */
+
+  const handleDragStart = () => {
+    setIsDragging(true);
+
+    animationRef.current?.stop();
+  };
+
+  /*
+  ========================================
+  DRAG END
+  ========================================
+  */
+
+  const handleDragEnd = () => {
+    let currentX = x.get();
+
+    /*
+      Keep the position inside the duplicated loop.
+
+      Example:
+
+      -1200 → stays
+      -2500 → becomes -500
+    */
+
+    if (currentX <= -loopWidth) {
+      currentX += loopWidth;
+      x.set(currentX);
+    }
+
+    if (currentX > 0) {
+      currentX -= loopWidth;
+      x.set(currentX);
+    }
+
+    setIsDragging(false);
+  };
+
+  /*
+  ========================================
+  DESKTOP
+  ========================================
+  */
 
   return (
     <>
-      {/* ================= Desktop / Tablet ================= */}
-
       <div
         ref={containerRef}
-        className="hidden md:block overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        className="
+          hidden
+          md:block
+          overflow-hidden
+          select-none
+          cursor-grab
+          active:cursor-grabbing
+        "
       >
         <motion.div
           ref={trackRef}
+          style={{ x }}
           drag="x"
           dragConstraints={{
-            left: -dragWidth,
+            left: -loopWidth,
             right: 0,
           }}
-          dragElastic={0.08}
-          whileTap={{ cursor: "grabbing" }}
-          className="flex items-end gap-7 w-max py-4"
+          dragElastic={0.12}
+          dragMomentum={true}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+          whileTap={{
+            cursor: "grabbing",
+          }}
+          className="
+            flex
+            items-end
+            gap-7
+            w-max
+            py-6
+            px-1
+          "
         >
+          {/* FIRST SET */}
+
           {gallery.map((item) => (
-            <motion.div key={item.id} className="shrink-0">
+            <motion.div
+              key={`first-${item.id}`}
+              className="shrink-0"
+              whileHover={{
+                y: -5,
+              }}
+              transition={{
+                duration: 0.25,
+              }}
+            >
+              <img
+                src={item.image}
+                alt=""
+                draggable={false}
+                className={`
+                  ${sizes[item.type]}
+                  w-auto
+                  rounded-3xl
+                  object-contain
+                  shadow-[0_18px_50px_rgba(0,0,0,.10)]
+                  pointer-events-none
+                `}
+              />
+            </motion.div>
+          ))}
+
+          {/* DUPLICATED SET */}
+
+          {gallery.map((item) => (
+            <motion.div
+              key={`second-${item.id}`}
+              className="shrink-0"
+              whileHover={{
+                y: -5,
+              }}
+              transition={{
+                duration: 0.25,
+              }}
+            >
               <img
                 src={item.image}
                 alt=""
@@ -70,10 +250,21 @@ const ProjectGallery = ({ gallery }) => {
         </motion.div>
       </div>
 
-      {/* ================= Mobile ================= */}
+      {/* ========================================
+          MOBILE
+      ======================================== */}
 
-      <div className="md:hidden overflow-x-auto snap-x snap-mandatory scrollbar-hide">
-        <div className="flex gap-5 px-5 py-2 w-max">
+      <div
+        className="
+          md:hidden
+          overflow-x-auto
+          snap-x
+          snap-mandatory
+          scrollbar-hide
+          select-none
+        "
+      >
+        <div className="flex gap-5 px-5 py-4 w-max">
           {gallery.map((item) => (
             <div
               key={item.id}
@@ -83,7 +274,13 @@ const ProjectGallery = ({ gallery }) => {
                 src={item.image}
                 alt=""
                 draggable={false}
-                className="h-[360px] w-auto rounded-3xl object-contain shadow-[0_18px_50px_rgba(0,0,0,.10)]"
+                className="
+                  h-[360px]
+                  w-auto
+                  rounded-3xl
+                  object-contain
+                  shadow-[0_18px_50px_rgba(0,0,0,.10)]
+                "
               />
             </div>
           ))}

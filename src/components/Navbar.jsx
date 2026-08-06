@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 import { useEffect, useState } from "react";
+import cv from "../assets/Harshika_Kolekar_CV.pdf";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -11,17 +12,13 @@ const Navbar = () => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
 
-      // Glass effect
       setScrolled(currentScroll > 40);
 
-      // Always show at the very top
       if (currentScroll < 20) {
         setShowNav(true);
       } else if (currentScroll > lastScroll) {
-        // Scrolling down
         setShowNav(false);
       } else {
-        // Scrolling up
         setShowNav(true);
       }
 
@@ -30,16 +27,27 @@ const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
     <nav
       className={`
-        fixed inset-x-0 top-5 z-[9999]
-        flex justify-center px-4
-        transition-all duration-700
+        fixed
+        inset-x-0
+        top-5
+        z-[9999]
+
+        flex
+        justify-center
+        px-4
+
+        transition-all
+        duration-700
         ease-[cubic-bezier(.22,1,.36,1)]
+
         ${
           showNav
             ? "translate-y-0 opacity-100"
@@ -48,55 +56,114 @@ const Navbar = () => {
       `}
     >
       <div className="flex items-center gap-3">
-        {/* Navigation Pill */}
+
+        {/* ================= NAVIGATION ================= */}
+
         <div
           className={`
-            flex items-center justify-center
+            flex
+            items-center
+            justify-center
             gap-10
+
             w-[260px]
             h-[64px]
+
             rounded-full
-            transition-all duration-500
+
+            transition-all
+            duration-500
+
             ${
               scrolled
-                ? "bg-white/70 backdrop-blur-2xl border border-white/40 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+                ? `
+                  bg-white/70
+                  backdrop-blur-2xl
+                  border
+                  border-white/40
+                  shadow-[0_8px_30px_rgba(0,0,0,0.08)]
+                `
                 : "bg-transparent"
             }
           `}
         >
-          <a href="#about" className="nav-link text-[17px] font-medium">
+
+          {/* ABOUT */}
+
+          <a
+            href="#about"
+            className="
+              nav-link
+              text-[17px]
+              font-medium
+            "
+          >
             About
           </a>
 
-          <a href="#projects" className="nav-link text-[17px] font-medium">
+          {/* WORK */}
+
+          <a
+            href="#projects"
+            className="
+              nav-link
+              text-[17px]
+              font-medium
+            "
+          >
             Work
           </a>
 
+          {/* CV */}
+
           <a
-            href="/Harshika_Kolekar_CV.pdf"
+            href={cv}
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-link text-[17px] font-medium"
+            className="
+              nav-link
+              text-[17px]
+              font-medium
+            "
           >
             CV
           </a>
+
         </div>
 
-        {/* Mail Button */}
+        {/* ================= MAIL ================= */}
+
         <a
           href="mailto:kolekarharshika7@gmail.com"
+          aria-label="Send me an email"
           className="
-            flex items-center justify-center
-            w-14 h-14
+            flex
+            items-center
+            justify-center
+
+            w-14
+            h-14
+
             rounded-full
+
             bg-[var(--yellow)]
+
             shadow-lg
-            transition-transform duration-300
+
+            transition-all
+            duration-300
+
             hover:scale-105
+            hover:-rotate-6
           "
         >
-          <Mail size={22} color="white" strokeWidth={2} />
+          <Mail
+            size={22}
+            color="white"
+            strokeWidth={2}
+          />
         </a>
+
       </div>
     </nav>
   );

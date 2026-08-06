@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import HeroImages from "./HeroImages";
+import SayHello from "./SayHello";
 
 const Hero = () => {
   const curveRef = useRef(null);
@@ -106,12 +107,21 @@ const Hero = () => {
           I design and build interfaces myself.
         </p>
 
-        <button
-          ref={buttonRef}
-          className=" bg-[var(--blue)] text-white mt-4 h-10 w-36 rounded-full hover:bg-blue-800 transition-all duration-300"
-        >
-          say hello!...
-        </button>
+        <SayHello
+  ref={buttonRef}
+  className="
+    bg-[var(--blue)]
+    text-white
+    mt-4
+    h-10
+    w-36
+    rounded-full
+    transition-all
+    duration-300
+  "
+>
+  say hello!...
+</SayHello>
       </div>
     </section>
   );

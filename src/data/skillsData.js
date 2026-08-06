@@ -3,7 +3,7 @@ const skillsData = [
     id: 1,
     title: "Frontend Development",
     tag: "Build",
-    note: "Interfaces that move like they mean it.",
+    note: "Turning designs into clean, working interfaces.",
     accessory: "pin",
     color: "#C1440E",
     left: "5%",
@@ -13,9 +13,9 @@ const skillsData = [
 
   {
     id: 2,
-    title: "Product Design",
+    title: "Product & UI Design",
     tag: "Design",
-    note: "Idea, wireframe, shipped thing.",
+    note: "Making ideas easier to understand and use.",
     accessory: "tape",
     color: "#6B7A4F",
     left: "42%",
@@ -25,9 +25,9 @@ const skillsData = [
 
   {
     id: 3,
-    title: "User Experience Design",
-    tag: "Design",
-    note: "Flows people don't have to think about.",
+    title: "Interaction & Motion",
+    tag: "Motion",
+    note: "Adding details that make a page feel alive.",
     accessory: "pin",
     color: "#223A5E",
     left: "18%",
@@ -37,9 +37,9 @@ const skillsData = [
 
   {
     id: 4,
-    title: "User Interface Design",
-    tag: "Design",
-    note: "Grids, type, pixels that behave.",
+    title: "Digital Creator",
+    tag: "Create",
+    note: "Designing, building and sharing things on the web.",
     accessory: "tape",
     color: "#C17A52",
     left: "73%",
@@ -51,7 +51,7 @@ const skillsData = [
     id: 5,
     title: "Full Stack Development",
     tag: "Build",
-    note: "MERN under the hood, polish on top.",
+    note: "Building both the interface and what runs behind it.",
     accessory: "pin",
     color: "#3B4FA0",
     left: "23%",
@@ -61,9 +61,9 @@ const skillsData = [
 
   {
     id: 6,
-    title: "Animated Websites",
+    title: "Creative Problem Solving",
     tag: "Craft",
-    note: "Scroll, hover, delight, repeat.",
+    note: "Finding simple solutions to tricky problems.",
     accessory: "tape",
     color: "#D1A13A",
     left: "53%",

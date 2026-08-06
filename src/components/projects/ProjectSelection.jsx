@@ -4,7 +4,7 @@ import projectData from "../../data/projectData";
 
 const ProjectSelection = () => {
   return (
-    <section className="bg-[var(--bg)] py-10">
+    <section id="projects" className="bg-[var(--bg)] py-10">
       {/* Heading */}
       <div className="mb-16 text-center">
         <h2 className="text-6xl md:text-7xl font-bold italic">
