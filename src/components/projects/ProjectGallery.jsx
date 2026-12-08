@@ -1,5 +1,28 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, animate } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useAnimationFrame,
+  useInView,
+} from "framer-motion";
+
+// Seconds one full set of images takes to scroll past.
+const LOOP_DURATION = 35;
+
+// Image heights per gallery item `type`.
+const sizes = {
+  hero: "h-[430px] lg:h-[390px]",
+  desktop: "h-[300px] lg:h-[360px]",
+  desktopWide: "h-[350px] lg:h-[430px]",
+  desktopTall: "h-[400px] lg:h-[420px]",
+  mobile: "h-[400px] lg:h-[380px]",
+  small: "h-[220px] lg:h-[270px]",
+};
+
+// Used when an item has a missing or unknown `type`.
+const DEFAULT_SIZE = sizes.desktop;
+
+const sizeFor = (type) => sizes[type] ?? DEFAULT_SIZE;
 
 const ProjectGallery = ({ gallery }) => {
   const containerRef = useRef(null);
@@ -7,145 +30,114 @@ const ProjectGallery = ({ gallery }) => {
 
   const x = useMotionValue(0);
 
+  // Width of ONE set of images, including the gap before the duplicate set.
   const [loopWidth, setLoopWidth] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
 
-  const animationRef = useRef(null);
+  const isDraggingRef = useRef(false);
+  const isHoveredRef = useRef(false);
 
-  const sizes = {
-    hero: "h-[430px] lg:h-[390px]",
-    desktop: "h-[300px] lg:h-[360px]",
-    desktopWide: "h-[350px] lg:h-[430px]",
-    desktopTall: "h-[400px] lg:h-[420px]",
-    mobile: "h-[400px] lg:h-[380px]",
-    small: "h-[220px] lg:h-[270px]",
-  };
+  // Don't animate galleries that are off screen.
+  const isInView = useInView(containerRef, { margin: "200px" });
 
+  /*
+  ========================================
+  MEASURE ONE SET
+  ========================================
+  Distance from the first image of set 1 to the first image of set 2:
+  exactly one period of the loop (images + gaps), so the wrap is seamless.
+  ResizeObserver re-measures when images load or the window resizes.
+  */
 
   useEffect(() => {
-    const calculateWidth = () => {
-      if (!trackRef.current) return;
+    const track = trackRef.current;
+    if (!track) return;
 
-      // Since gallery is duplicated,
-      // divide total width by 2.
-      const totalWidth = trackRef.current.scrollWidth;
+    const measure = () => {
+      const first = track.children[0];
+      const firstOfCopy = track.children[gallery.length];
+      if (!first || !firstOfCopy) return;
 
-      setLoopWidth(totalWidth / 2);
+      setLoopWidth(firstOfCopy.offsetLeft - first.offsetLeft);
     };
 
-    const images = trackRef.current?.querySelectorAll("img");
+    measure();
 
-    if (!images) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
 
-    let loadedImages = 0;
-
-    const handleLoad = () => {
-      loadedImages++;
-
-      if (loadedImages >= images.length) {
-        calculateWidth();
-      }
-    };
-
-    images.forEach((image) => {
-      if (image.complete) {
-        loadedImages++;
-      } else {
-        image.addEventListener("load", handleLoad);
-      }
-    });
-
-    calculateWidth();
-
-    window.addEventListener("resize", calculateWidth);
-
-    return () => {
-      window.removeEventListener("resize", calculateWidth);
-
-      images.forEach((image) => {
-        image.removeEventListener("load", handleLoad);
-      });
-    };
+    return () => observer.disconnect();
   }, [gallery]);
 
   /*
   ========================================
   AUTO SCROLL
   ========================================
+  Moves x left at a constant speed (one set per LOOP_DURATION seconds)
+  and wraps by one set width, so it loops forever. Paused while hovered,
+  dragged, settling after a drag, or off screen; it always resumes from
+  the current x.
   */
 
-  useEffect(() => {
-    if (!loopWidth || isDragging) return;
+  useAnimationFrame((_, delta) => {
+    if (!loopWidth || !isInView) return;
+    if (isHoveredRef.current || isDraggingRef.current) return;
 
-    animationRef.current?.stop();
+    // Let drag momentum / snap-back finish before taking over again.
+    if (x.isAnimating()) return;
 
-    const currentX = x.get();
+    // Clamp so a background tab doesn't cause a big jump on return.
+    const dt = Math.min(delta, 100) / 1000;
+    const speed = loopWidth / LOOP_DURATION;
 
-    // If we have gone beyond one loop,
-    // instantly move back by one set.
-    if (currentX <= -loopWidth) {
-      x.set(currentX + loopWidth);
-    }
+    let next = x.get() - speed * dt;
 
-    animationRef.current = animate(
-      x,
-      -loopWidth,
-      {
-        duration: 35,
-        ease: "linear",
-        onComplete: () => {
-          x.set(0);
-        },
-      }
-    );
+    if (next <= -loopWidth) next += loopWidth;
+    if (next > 0) next -= loopWidth;
 
-    return () => {
-      animationRef.current?.stop();
-    };
-  }, [loopWidth, isDragging, x]);
+    x.set(next);
+  });
 
   /*
   ========================================
-  DRAG START
+  DRAG
   ========================================
   */
 
   const handleDragStart = () => {
-    setIsDragging(true);
-
-    animationRef.current?.stop();
+    isDraggingRef.current = true;
   };
-
-  /*
-  ========================================
-  DRAG END
-  ========================================
-  */
 
   const handleDragEnd = () => {
-    let currentX = x.get();
-
-    /*
-      Keep the position inside the duplicated loop.
-
-      Example:
-
-      -1200 → stays
-      -2500 → becomes -500
-    */
-
-    if (currentX <= -loopWidth) {
-      currentX += loopWidth;
-      x.set(currentX);
-    }
-
-    if (currentX > 0) {
-      currentX -= loopWidth;
-      x.set(currentX);
-    }
-
-    setIsDragging(false);
+    isDraggingRef.current = false;
   };
+
+  const renderSet = (prefix) =>
+    gallery.map((item) => (
+      <motion.div
+        key={`${prefix}-${item.id}`}
+        className="shrink-0"
+        whileHover={{
+          y: -5,
+        }}
+        transition={{
+          duration: 0.25,
+        }}
+      >
+        <img
+          src={item.image}
+          alt={item.alt ?? ""}
+          draggable={false}
+          className={`
+            ${sizeFor(item.type)}
+            w-auto
+            rounded-3xl
+            object-contain
+            shadow-[0_18px_50px_rgba(0,0,0,.10)]
+            pointer-events-none
+          `}
+        />
+      </motion.div>
+    ));
 
   /*
   ========================================
@@ -157,6 +149,12 @@ const ProjectGallery = ({ gallery }) => {
     <>
       <div
         ref={containerRef}
+        onPointerEnter={() => {
+          isHoveredRef.current = true;
+        }}
+        onPointerLeave={() => {
+          isHoveredRef.current = false;
+        }}
         className="
           hidden
           md:block
@@ -191,62 +189,10 @@ const ProjectGallery = ({ gallery }) => {
           "
         >
           {/* FIRST SET */}
-
-          {gallery.map((item) => (
-            <motion.div
-              key={`first-${item.id}`}
-              className="shrink-0"
-              whileHover={{
-                y: -5,
-              }}
-              transition={{
-                duration: 0.25,
-              }}
-            >
-              <img
-                src={item.image}
-                alt=""
-                draggable={false}
-                className={`
-                  ${sizes[item.type]}
-                  w-auto
-                  rounded-3xl
-                  object-contain
-                  shadow-[0_18px_50px_rgba(0,0,0,.10)]
-                  pointer-events-none
-                `}
-              />
-            </motion.div>
-          ))}
+          {renderSet("first")}
 
           {/* DUPLICATED SET */}
-
-          {gallery.map((item) => (
-            <motion.div
-              key={`second-${item.id}`}
-              className="shrink-0"
-              whileHover={{
-                y: -5,
-              }}
-              transition={{
-                duration: 0.25,
-              }}
-            >
-              <img
-                src={item.image}
-                alt=""
-                draggable={false}
-                className={`
-                  ${sizes[item.type]}
-                  w-auto
-                  rounded-3xl
-                  object-contain
-                  shadow-[0_18px_50px_rgba(0,0,0,.10)]
-                  pointer-events-none
-                `}
-              />
-            </motion.div>
-          ))}
+          {renderSet("second")}
         </motion.div>
       </div>
 
@@ -272,7 +218,7 @@ const ProjectGallery = ({ gallery }) => {
             >
               <img
                 src={item.image}
-                alt=""
+                alt={item.alt ?? ""}
                 draggable={false}
                 className="
                   h-[360px]

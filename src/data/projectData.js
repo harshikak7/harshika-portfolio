@@ -1,11 +1,21 @@
+// ---------- Tab Muncher ----------
+import tab1 from "../assets/images/projects/tabmuncher/tab1.png";
+import tab2 from "../assets/images/projects/tabmuncher/tab2.png";
+import tab3 from "../assets/images/projects/tabmuncher/tab3.png";
+import tab4 from "../assets/images/projects/tabmuncher/tab4.png";
+// tab5.png is an exact copy of tab4.png, so it is left out.
+// import tab5 from "../assets/images/projects/tabmuncher/tab5.png";
+import tab6 from "../assets/images/projects/tabmuncher/tab6.png";
+import tab7 from "../assets/images/projects/tabmuncher/tab7.png";
+
 // ---------- GoPratle ----------
-import gp1 from "../assets/images/projects/gopratle/gopratle1.png";
+import gp1 from "../assets/images/projects/gopratle/gopratle1.webp";
 import gp2 from "../assets/images/projects/gopratle/gopratle2.png";
 import gp3 from "../assets/images/projects/gopratle/gopratle3.png";
 import gp4 from "../assets/images/projects/gopratle/gopratle4.png";
 import gp5 from "../assets/images/projects/gopratle/gopratle5.png";
 // import gp6 from "../assets/images/projects/gopratle/gopratle6.png";
-import gp7 from "../assets/images/projects/gopratle/gopratle7.png";
+import gp7 from "../assets/images/projects/gopratle/gopratle7.webp";
 
 // ---------- Vinyl ----------
 import vinyl1 from "../assets/images/projects/vinyl/vinyl1.png";
@@ -23,7 +33,44 @@ import patho4 from "../assets/images/projects/patholab/patho4.png";
 import patho5 from "../assets/images/projects/patholab/patho5.png";
 import patho6 from "../assets/images/projects/patholab/patho6.png";
 
+/*
+  Array order = order of the stacked cards (later cards stack on top).
+  `live` and `github` are both optional; a missing one isn't rendered.
+  Gallery `type` sets image height (see ProjectGallery.jsx); unknown
+  types fall back to "desktop".
+*/
+
 const projectData = [
+  {
+    id: 4,
+
+    title: "Tab Muncher",
+
+    subtitle: "Desktop Pet + Chrome Extension",
+
+    year: "2026",
+
+    category: "App Development & Design",
+
+    accent: "#2E7D4F",
+
+    description:
+      "A tiny desktop pet that sits on your Chrome tabs and eats the ones you close, paired with a Chrome extension that connects it to your browser. I built the app and designed the mascot crew, UI and landing page end to end.",
+
+    stack: ["Tauri", "React", "TypeScript", "Chrome Extension"],
+
+    live: "https://tab-muncher.vercel.app",
+
+    gallery: [
+      { id: 1, image: tab1, type: "hero", alt: "Tab Muncher landing page hero: Close a tab. Feed your pet." },
+      { id: 2, image: tab2, type: "mobile", alt: "Sal the salamander pet card" },
+      { id: 3, image: tab3, type: "desktop", alt: "Meet the pets section with all five mascots" },
+      { id: 4, image: tab4, type: "mobile", alt: "Nori the narwhal pet card" },
+      { id: 5, image: tab7, type: "desktop", alt: "What your pet does section" },
+      { id: 6, image: tab6, type: "mobile", alt: "Iggy the iguana pet card" },
+    ],
+  },
+
   {
     id: 1,
 
@@ -63,38 +110,6 @@ const projectData = [
   },
 
   {
-    id: 2,
-
-    title: "Vinyl",
-
-    subtitle: "Animated Landing Experience",
-
-    year: "2025",
-
-    category: "Frontend Development",
-
-    accent: "#9333EA",
-
-    description:
-      "A premium editorial-inspired landing page featuring smooth GSAP animations, immersive scrolling and modern interaction design.",
-
-    stack: ["React", "GSAP", "Tailwind CSS", "Vite"],
-
-    github: "https://github.com/harshikak7/viny.co",
-
-    live: "https://viny-co.vercel.app/",
-
-    gallery: [
-      { id: 1, image: vinyl1, type: "hero" },
-      { id: 2, image: vinyl2, type: "small" },
-      { id: 3, image: vinyl3, type: "desktop" },
-      { id: 4, image: vinyl4, type: "mobile" },
-      { id: 5, image: vinyl5, type: "desktopWide" },
-      { id: 6, image: vinyl6, type: "hero" },
-    ],
-  },
-
-  {
     id: 3,
 
     title: "Patholab",
@@ -123,6 +138,38 @@ const projectData = [
       { id: 4, image: patho4, type: "small" },
       { id: 5, image: patho5, type: "desktop" },
       { id: 6, image: patho6, type: "mobile" },
+    ],
+  },
+
+  {
+    id: 2,
+
+    title: "Vinyl",
+
+    subtitle: "Animated Landing Experience",
+
+    year: "2025",
+
+    category: "Frontend Development",
+
+    accent: "#9333EA",
+
+    description:
+      "A premium editorial-inspired landing page featuring smooth GSAP animations, immersive scrolling and modern interaction design.",
+
+    stack: ["React", "GSAP", "Tailwind CSS", "Vite"],
+
+    github: "https://github.com/harshikak7/viny.co",
+
+    live: "https://viny-co.vercel.app/",
+
+    gallery: [
+      { id: 1, image: vinyl1, type: "hero" },
+      { id: 2, image: vinyl2, type: "small" },
+      { id: 3, image: vinyl3, type: "desktop" },
+      { id: 4, image: vinyl4, type: "mobile" },
+      { id: 5, image: vinyl5, type: "desktopWide" },
+      { id: 6, image: vinyl6, type: "hero" },
     ],
   },
 ];

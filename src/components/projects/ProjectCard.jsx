@@ -1,19 +1,12 @@
 import React, { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import ProjectGallery from "./ProjectGallery";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
+import useScrollIn from "../../hooks/useScrollIn";
 
 const ProjectCard = ({ project }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start center"],
-  });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-
-  const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
-
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
+  const { scale, y, opacity } = useScrollIn(ref);
   return (
     <section ref={ref} className="sticky top-8 bg-[var(--bg)]">
       <motion.div
@@ -48,18 +41,20 @@ const ProjectCard = ({ project }) => {
             </div>
 
             <div className="flex shrink-0 gap-5 lg:flex-col lg:items-end">
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 whitespace-nowrap text-base font-medium"
-              >
-                Live
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </a>
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 whitespace-nowrap text-base font-medium"
+                >
+                  Live
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </a>
+              )}
 
               {project.github && (
                 <a

@@ -1,4 +1,3 @@
-import React from "react";
 import ProjectCard from "./ProjectCard";
 import projectData from "../../data/projectData";
 
@@ -12,7 +11,7 @@ const ProjectSelection = () => {
         </h2>
 
         <p className="mt-3 text-lg md:text-xl text-black/60">
-          (and love doing!)
+          (selected work)
         </p>
       </div>
 
