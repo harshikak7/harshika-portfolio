@@ -38,6 +38,8 @@ import patho6 from "../assets/images/projects/patholab/patho6.png";
   `live` and `github` are both optional; a missing one isn't rendered.
   Gallery `type` sets image height (see ProjectGallery.jsx); unknown
   types fall back to "desktop".
+  Set `framed: true` on gallery images that DON'T already have the grey
+  device bezel baked into the file; the gallery then draws a matching one.
 */
 
 const projectData = [
@@ -62,12 +64,12 @@ const projectData = [
     live: "https://tab-muncher.vercel.app",
 
     gallery: [
-      { id: 1, image: tab1, type: "hero", alt: "Tab Muncher landing page hero: Close a tab. Feed your pet." },
-      { id: 2, image: tab2, type: "mobile", alt: "Sal the salamander pet card" },
-      { id: 3, image: tab3, type: "desktop", alt: "Meet the pets section with all five mascots" },
-      { id: 4, image: tab4, type: "mobile", alt: "Nori the narwhal pet card" },
-      { id: 5, image: tab7, type: "desktop", alt: "What your pet does section" },
-      { id: 6, image: tab6, type: "mobile", alt: "Iggy the iguana pet card" },
+      { id: 1, image: tab1, type: "hero", framed: true, alt: "Tab Muncher landing page hero: Close a tab. Feed your pet." },
+      { id: 2, image: tab2, type: "mobile", framed: true, alt: "Sal the salamander pet card" },
+      { id: 3, image: tab3, type: "desktop", framed: true, alt: "Meet the pets section with all five mascots" },
+      { id: 4, image: tab4, type: "mobile", framed: true, alt: "Nori the narwhal pet card" },
+      { id: 5, image: tab7, type: "desktop", framed: true, alt: "What your pet does section" },
+      { id: 6, image: tab6, type: "mobile", framed: true, alt: "Iggy the iguana pet card" },
     ],
   },
 

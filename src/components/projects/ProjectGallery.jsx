@@ -24,6 +24,45 @@ const DEFAULT_SIZE = sizes.desktop;
 
 const sizeFor = (type) => sizes[type] ?? DEFAULT_SIZE;
 
+/*
+  SHARED IMAGE FRAME
+  Every gallery image sits in the same frame: rounded, clipped, soft shadow.
+
+  Most screenshots already have a light grey device bezel baked into the PNG
+  (rgb 214, transparent rounded corners), so they get no extra border.
+  Images marked `framed: true` in projectData have no bezel of their own, so
+  the frame draws one: a thin border plus a padded bezel in the same grey,
+  which makes them match the baked-in ones.
+*/
+const FRAME_BEZEL = "bg-[#d6d6d6]"; // matches the baked-in bezel colour
+
+const GalleryImage = ({ item, sizeClass }) => (
+  <div
+    className={`
+      ${sizeClass}
+      flex
+      w-auto
+      overflow-hidden
+      rounded-3xl
+      shadow-[0_18px_50px_rgba(0,0,0,.10)]
+      ${item.framed ? `border border-black/10 p-2 ${FRAME_BEZEL}` : ""}
+    `}
+  >
+    <img
+      src={item.image}
+      alt={item.alt ?? ""}
+      draggable={false}
+      className={`
+        h-full
+        w-auto
+        max-w-none
+        pointer-events-none
+        ${item.framed ? "rounded-2xl object-cover" : "object-contain"}
+      `}
+    />
+  </div>
+);
+
 const ProjectGallery = ({ gallery }) => {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
@@ -123,19 +162,7 @@ const ProjectGallery = ({ gallery }) => {
           duration: 0.25,
         }}
       >
-        <img
-          src={item.image}
-          alt={item.alt ?? ""}
-          draggable={false}
-          className={`
-            ${sizeFor(item.type)}
-            w-auto
-            rounded-3xl
-            object-contain
-            shadow-[0_18px_50px_rgba(0,0,0,.10)]
-            pointer-events-none
-          `}
-        />
+        <GalleryImage item={item} sizeClass={sizeFor(item.type)} />
       </motion.div>
     ));
 
@@ -216,18 +243,7 @@ const ProjectGallery = ({ gallery }) => {
               key={item.id}
               className="snap-center shrink-0"
             >
-              <img
-                src={item.image}
-                alt={item.alt ?? ""}
-                draggable={false}
-                className="
-                  h-[360px]
-                  w-auto
-                  rounded-3xl
-                  object-contain
-                  shadow-[0_18px_50px_rgba(0,0,0,.10)]
-                "
-              />
+              <GalleryImage item={item} sizeClass="h-[360px]" />
             </div>
           ))}
         </div>

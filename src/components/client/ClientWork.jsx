@@ -1,75 +1,125 @@
-import React, { useRef } from "react";
+import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import clientData from "../../data/clientData";
-import useScrollIn from "../../hooks/useScrollIn";
 
-const ClientCard = ({ client }) => {
-  const ref = useRef(null);
-  const { scale, y, opacity } = useScrollIn(ref);
+const EASE = [0.22, 1, 0.36, 1];
+
+const ClientCard = ({ client, reduceMotion }) => {
+  const card = {
+    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0.3 : 0.7, ease: EASE },
+    },
+  };
 
   return (
-    <motion.div ref={ref} style={{ scale, y, opacity }} className="h-full">
-      <article className="flex h-full flex-col overflow-hidden rounded-[36px] bg-white px-8 pt-14 pb-0 sm:px-12 lg:px-16">
-        <h3 className="text-4xl font-semibold italic leading-[1.05] lg:text-5xl">
-          {client.title}
-        </h3>
+    <motion.a
+      href={client.live}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${client.title}, open live site in a new tab`}
+      variants={card}
+      // Hover only fires for mouse/pen, never touch.
+      whileHover={reduceMotion ? undefined : { y: -6, transition: { duration: 0.35, ease: EASE } }}
+      style={{ backgroundColor: client.tint }}
+      className="
+        group
+        flex
+        flex-col
+        rounded-[36px]
+        p-5
+        sm:p-6
+        lg:p-7
+        focus-visible:outline-2
+        focus-visible:outline-offset-4
+        focus-visible:outline-[var(--text)]
+      "
+    >
+      {/* Screenshot: 16:9 below lg, 16:10 from lg; the card's height follows its content */}
+      <div className="relative aspect-[16/9] shrink-0 overflow-hidden lg:aspect-[16/10] rounded-3xl border border-black/10 bg-white shadow-[0_18px_50px_rgba(0,0,0,.10)]">
+        <img
+          src={client.image}
+          alt={client.alt}
+          loading="lazy"
+          draggable={false}
+          style={{ objectPosition: client.imagePosition ?? "center top" }}
+          className="
+            h-full
+            w-full
+            object-cover
+            motion-safe:transition-transform
+            motion-safe:duration-[1200ms]
+            motion-safe:ease-out
+            motion-safe:group-hover:scale-[1.03]
+          "
+        />
+      </div>
 
-        <p className="mt-2 text-base leading-8 text-black/65">
-          {client.description}
-        </p>
+      {/* Caption */}
+      <div className="flex shrink-0 items-start justify-between gap-4 px-1 pt-3">
+        <div className="min-w-0">
+          <h3 className="text-balance text-2xl font-semibold italic leading-[1.15] lg:text-3xl">
+            {client.title}
+          </h3>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-sm text-black/45">
-          {client.stack.map((tech, index) => (
-            <React.Fragment key={tech}>
-              <span>{tech}</span>
-              {index !== client.stack.length - 1 && <span>•</span>}
-            </React.Fragment>
-          ))}
+          <p className="mt-3 line-clamp-1 text-sm leading-6 text-black/65 sm:text-base">
+            {client.summary ?? client.description}
+          </p>
+
+          <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-xs text-black/45 sm:text-sm">
+            {client.stack.map((tech, index) => (
+              <React.Fragment key={tech}>
+                <span>{tech}</span>
+                {index !== client.stack.length - 1 && <span>•</span>}
+              </React.Fragment>
+            ))}
+          </div>
         </div>
 
-        {client.live && (
-          <a
-            href={client.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-6 flex w-fit items-center gap-2 whitespace-nowrap text-base font-medium"
-          >
-            Live
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </a>
-        )}
-
-        {/* Image: pushed to the bottom, edge to edge like the project galleries */}
-        <div className="mt-auto -mx-8 px-1 pt-10 pb-6 sm:-mx-12 lg:-mx-16">
-          <img
-            src={client.image}
-            alt={client.alt}
-            loading="lazy"
-            draggable={false}
-            className="
-              aspect-[2/1]
-              w-full
-              rounded-3xl
-              object-cover
-              object-top
-              shadow-[0_18px_50px_rgba(0,0,0,.10)]
-            "
+        <span
+          aria-hidden="true"
+          className="
+            flex
+            h-10
+            w-10
+            shrink-0
+            items-center
+            justify-center
+            rounded-full
+            border
+            border-black/15
+            transition-colors
+            duration-300
+            group-hover:border-[var(--text)]
+            group-hover:bg-[var(--text)]
+            group-hover:text-white
+          "
+        >
+          <ArrowUpRight
+            size={18}
+            className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-45"
           />
-        </div>
-      </article>
-    </motion.div>
+        </span>
+      </div>
+    </motion.a>
   );
 };
 
 const ClientWork = () => {
+  const reduceMotion = useReducedMotion();
+
+  const grid = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.15 } },
+  };
+
   return (
-    <section id="client-work" className="bg-[var(--bg)] py-10">
+    <section id="client-work" className="bg-[var(--bg)] py-6 md:py-8">
       {/* Heading */}
-      <div className="mb-16 text-center">
+      <div className="mb-8 text-center md:mb-10">
         <h2 className="text-6xl md:text-7xl font-bold italic">
           Client Works
         </h2>
@@ -79,12 +129,18 @@ const ClientWork = () => {
         </p>
       </div>
 
-      {/* Cards */}
-      <div className="mx-auto grid w-full max-w-[1350px] grid-cols-1 gap-8 px-8 lg:grid-cols-2 lg:px-12">
+      {/* Cards: fade up one after another when the grid scrolls into view */}
+      <motion.div
+        variants={grid}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.25 }}
+        className="mx-auto grid w-full max-w-[1350px] grid-cols-1 gap-6 px-8 lg:grid-cols-2 lg:px-12"
+      >
         {clientData.map((client) => (
-          <ClientCard key={client.id} client={client} />
+          <ClientCard key={client.id} client={client} reduceMotion={reduceMotion} />
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 };

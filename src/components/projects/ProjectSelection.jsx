@@ -1,7 +1,11 @@
+import { createRef, useMemo } from "react";
 import ProjectCard from "./ProjectCard";
 import projectData from "../../data/projectData";
 
 const ProjectSelection = () => {
+  // One ref per card, so each card can follow the scroll of the card after it.
+  const cardRefs = useMemo(() => projectData.map(() => createRef()), []);
+
   return (
     <section id="projects" className="bg-[var(--bg)] py-10">
       {/* Heading */}
@@ -15,12 +19,16 @@ const ProjectSelection = () => {
         </p>
       </div>
 
-      {/* Sticky Cards */}
+      {/* Sticky card deck */}
       <div>
-        {projectData.map((project) => (
+        {projectData.map((project, index) => (
           <ProjectCard
             key={project.id}
             project={project}
+            index={index}
+            total={projectData.length}
+            cardRef={cardRefs[index]}
+            nextRef={cardRefs[index + 1]}
           />
         ))}
       </div>
